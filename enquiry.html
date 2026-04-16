@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Enquiry | Devbhoomi Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <form id="form" class="bg-white p-6 rounded-2xl shadow-lg w-full max-w-md">
+
+    <div class="text-center mb-4">
+      <h2 class="text-xl font-bold">
+        Devbhoomi Global Services Pvt. Ltd.
+      </h2>
+      <p class="text-gray-500">Candidate Registration Portal</p>
+    </div>
+
+    <input type="text" placeholder="Full Name" required pattern="[A-Za-z ]+" title="Name should contain letters only" class="w-full mb-3 p-2 border rounded">
+
+    <input type="email" placeholder="Email ID (e.g. name@gmail.com)" required class="w-full mb-3 p-2 border rounded">
+
+    <input type="tel" placeholder="Mobile Number" required pattern="[0-9]{10}" maxlength="10" title="Enter valid 10-digit mobile number" class="w-full mb-3 p-2 border rounded">
+
+    <select id="stateSelect" required class="w-full mb-3 p-2 border rounded text-gray-700">
+      <option value="" disabled selected>-- Select State --</option>
+      <option>Andhra Pradesh</option>
+      <option>Arunachal Pradesh</option>
+      <option>Assam</option>
+      <option>Bihar</option>
+      <option>Chhattisgarh</option>
+      <option>Goa</option>
+      <option>Gujarat</option>
+      <option>Haryana</option>
+      <option>Himachal Pradesh</option>
+      <option>Jharkhand</option>
+      <option>Karnataka</option>
+      <option>Kerala</option>
+      <option>Madhya Pradesh</option>
+      <option>Maharashtra</option>
+      <option>Manipur</option>
+      <option>Meghalaya</option>
+      <option>Mizoram</option>
+      <option>Nagaland</option>
+      <option>Odisha</option>
+      <option>Punjab</option>
+      <option>Rajasthan</option>
+      <option>Sikkim</option>
+      <option>Tamil Nadu</option>
+      <option>Telangana</option>
+      <option>Tripura</option>
+      <option>Uttar Pradesh</option>
+      <option>Uttarakhand</option>
+      <option>West Bengal</option>
+      <option>Delhi</option>
+      <option>Jammu & Kashmir</option>
+      <option>Ladakh</option>
+      <option>Chandigarh</option>
+      <option>Puducherry</option>
+    </select>
+
+    <select id="citySelect" required class="w-full mb-3 p-2 border rounded text-gray-700">
+      <option value="" disabled selected>-- Select City --</option>
+    </select>
+
+    <input type="date" required class="w-full mb-3 p-2 border rounded">
+
+    <label class="flex items-center mb-4">
+      <input type="checkbox" required class="mr-2">
+      I Authorize
+    </label>
+
+    <button type="submit" class="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700">
+      Submit Application
+    </button>
+
+  </form>
+
+  <!-- Firebase -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore, addDoc, collection } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA-5Zzmf6LV7_rh6zFQrFFx2FIEYlZyQV8",
+      authDomain: "devbhoomi-portal.firebaseapp.com",
+      projectId: "devbhoomi-portal",
+      storageBucket: "devbhoomi-portal.firebasestorage.app",
+      messagingSenderId: "576635758305",
+      appId: "1:576635758305:web:869d16294bd41ba62ff9a0"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const form = document.getElementById("form");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const btn = form.querySelector("button");
+      btn.innerText = "Submitting...";
+      btn.disabled = true;
+
+      const data = {
+        name: form.querySelector('input[type=text]').value,
+        email: form.querySelector('input[type=email]').value,
+        phone: form.querySelector('input[type=tel]').value,
+        state: document.getElementById('stateSelect').value,
+        city: document.getElementById('citySelect').value,
+        dob: form.querySelector('input[type=date]').value,
+        createdAt: new Date()
+      };
+
+      try {
+        await addDoc(collection(db, "enquiries"), data);
+        alert("✅ Application Submitted Successfully!\n\nThank you for registering. Our HR team will review your details and contact you soon.");
+        form.reset();
+      } catch (err) {
+        alert("Error submitting form ❌ Please try again.");
+        console.error(err);
+      }
+
+      btn.innerText = "Submit Application";
+      btn.disabled = false;
+    });
+  </script>
+
+  <script>
+    const citiesByState = {
+      "Andhra Pradesh": ["Visakhapatnam","Vijayawada","Guntur","Nellore","Kurnool","Tirupati","Rajahmundry","Kakinada"],
+      "Arunachal Pradesh": ["Itanagar","Naharlagun","Pasighat","Tawang"],
+      "Assam": ["Guwahati","Silchar","Dibrugarh","Jorhat","Nagaon","Tinsukia"],
+      "Bihar": ["Patna","Gaya","Bhagalpur","Muzaffarpur","Purnia","Darbhanga","Arrah"],
+      "Chhattisgarh": ["Raipur","Bhilai","Bilaspur","Korba","Durg","Rajnandgaon"],
+      "Goa": ["Panaji","Margao","Vasco da Gama","Mapusa","Ponda"],
+      "Gujarat": ["Ahmedabad","Surat","Vadodara","Rajkot","Bhavnagar","Jamnagar","Gandhinagar","Anand"],
+      "Haryana": ["Faridabad","Gurugram","Panipat","Ambala","Yamunanagar","Rohtak","Hisar","Karnal"],
+      "Himachal Pradesh": ["Shimla","Manali","Dharamshala","Solan","Mandi","Kullu"],
+      "Jharkhand": ["Ranchi","Jamshedpur","Dhanbad","Bokaro","Deoghar","Hazaribagh"],
+      "Karnataka": ["Bengaluru","Mysuru","Mangaluru","Hubballi","Belagavi","Kalaburagi","Davangere"],
+      "Kerala": ["Thiruvananthapuram","Kochi","Kozhikode","Thrissur","Kollam","Palakkad","Alappuzha"],
+      "Madhya Pradesh": ["Bhopal","Indore","Jabalpur","Gwalior","Ujjain","Sagar","Rewa"],
+      "Maharashtra": ["Mumbai","Pune","Nagpur","Nashik","Aurangabad","Solapur","Thane","Kolhapur"],
+      "Manipur": ["Imphal","Thoubal","Bishnupur","Churachandpur"],
+      "Meghalaya": ["Shillong","Tura","Jowai","Nongstoin"],
+      "Mizoram": ["Aizawl","Lunglei","Champhai","Serchhip"],
+      "Nagaland": ["Kohima","Dimapur","Mokokchung","Tuensang"],
+      "Odisha": ["Bhubaneswar","Cuttack","Rourkela","Berhampur","Sambalpur","Puri"],
+      "Punjab": ["Ludhiana","Amritsar","Jalandhar","Patiala","Bathinda","Mohali","Pathankot"],
+      "Rajasthan": ["Jaipur","Jodhpur","Udaipur","Kota","Bikaner","Ajmer","Alwar","Bharatpur"],
+      "Sikkim": ["Gangtok","Namchi","Gyalshing","Mangan"],
+      "Tamil Nadu": ["Chennai","Coimbatore","Madurai","Tiruchirappalli","Salem","Tirunelveli","Vellore","Erode"],
+      "Telangana": ["Hyderabad","Warangal","Nizamabad","Karimnagar","Khammam","Ramagundam"],
+      "Tripura": ["Agartala","Udaipur","Dharmanagar","Kailasahar"],
+      "Uttar Pradesh": ["Lucknow","Kanpur","Agra","Varanasi","Meerut","Allahabad","Ghaziabad","Noida","Bareilly","Aligarh"],
+      "Uttarakhand": ["Dehradun", "Haridwar", "Roorkee", "Haldwani", "Rudrapur", "Rishikesh",
+                        "Nainital", "Almora", "Pithoragarh", "Champawat", "Bageshwar", "Uttarkashi",
+                        "Tehri", "Pauri", "Lansdowne", "Kotdwar", "Mussoorie", "Kashipur",
+                        "Jaspur", "Sitarganj", "Tanakpur", "Ramnagar", "Ranikhet", "Dwarahat",
+                        "Srinagar (Garhwal)", "Gopeshwar", "Chamoli", "Joshimath", "Kedarnath",
+                        "Badrinath", "Chamba", "New Tehri", "Vikasnagar", "Doiwala",
+                        "Herbertpur", "Selaqui", "Manglaur", "Laksar", "Jwalapur",
+                        "Bazpur", "Gadarpur", "Khatima", "Dineshpur", "Lalkuan",
+                        "Bhowali", "Mukteshwar", "Bhimtal", "Naukuchiatal", "Dhanaulti",
+                        "Chakrata", "Barkot", "Purola", "Mori", "Ghansali",
+                        "Devprayag", "Rudraprayag", "Karnaprayag", "Nandprayag", "Gauchar",
+                        "Tharali", "Ukhimath", "Agastyamuni", "Guptakashi", "Sonprayag",
+                        "Phata", "Pokhari", "Narendra Nagar", "Clement Town"
+                      ],
+      "West Bengal": ["Kolkata","Howrah","Durgapur","Asansol","Siliguri","Bardhaman","Malda"],
+      "Delhi": ["New Delhi","Dwarka","Rohini","Janakpuri","Laxmi Nagar","Saket","Pitampura"],
+      "Jammu & Kashmir": ["Srinagar","Jammu","Anantnag","Baramulla","Sopore"],
+      "Ladakh": ["Leh","Kargil"],
+      "Chandigarh": ["Chandigarh"],
+      "Puducherry": ["Puducherry","Karaikal","Mahe","Yanam"]
+    };
+
+    const stateSelect = document.getElementById('stateSelect');
+    const citySelect = document.getElementById('citySelect');
+
+    stateSelect.addEventListener('change', function () {
+      const cities = citiesByState[this.value] || [];
+      citySelect.innerHTML = '<option value="" disabled selected>-- Select City --</option>';
+      cities.forEach(city => {
+        const opt = document.createElement('option');
+        opt.value = city;
+        opt.textContent = city;
+        citySelect.appendChild(opt);
+      });
+    });
+  </script>
+
+</body>
+</html>
