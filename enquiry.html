@@ -23,7 +23,10 @@
 
     <input type="tel" placeholder="Mobile Number" required pattern="[0-9]{10}" maxlength="10" title="Enter valid 10-digit mobile number" class="w-full mb-3 p-2 border rounded">
 
-    <input type="date" required class="w-full mb-3 p-2 border rounded" title="Date of Birth">
+    <div class="relative w-full mb-3">
+      <input type="date" id="dob" required class="w-full p-2 border rounded text-gray-700 peer">
+      <label for="dob" class="absolute left-2 top-2 text-gray-400 text-sm pointer-events-none transition-all peer-focus:hidden peer-[&:not(:placeholder-shown)]:hidden" id="dobLabel">Date of Birth</label>
+    </div>
 
     <select id="stateSelect" required class="w-full mb-3 p-2 border rounded text-gray-700">
       <option value="" disabled selected>-- Select State --</option>
@@ -109,7 +112,7 @@
         phone: form.querySelector('input[type=tel]').value,
         state: document.getElementById('stateSelect').value,
         city: document.getElementById('citySelect').value,
-        dob: form.querySelector('input[type=date]').value,
+        dob: document.getElementById('dob').value,
         createdAt: new Date()
       };
 
@@ -117,6 +120,7 @@
         await addDoc(collection(db, "enquiries"), data);
         alert("✅ Application Submitted Successfully!\n\nThank you for registering. Our HR team will review your details and contact you soon.");
         form.reset();
+        dobLabel.style.display = 'block';
       } catch (err) {
         alert("Error submitting form ❌ Please try again.");
         console.error(err);
@@ -179,6 +183,10 @@
 
     const stateSelect = document.getElementById('stateSelect');
     const citySelect = document.getElementById('citySelect');
+
+    const dob = document.getElementById('dob');
+    const dobLabel = document.getElementById('dobLabel');
+    dob.addEventListener('change', () => dobLabel.style.display = 'none');
 
     stateSelect.addEventListener('change', function () {
       const cities = citiesByState[this.value] || [];
