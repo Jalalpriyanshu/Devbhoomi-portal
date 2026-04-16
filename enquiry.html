@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Enquiry | Devbhoomi Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+<body class="bg-gray-100 flex items-center justify-center min-h-screen px-4 py-6">
 
-  <form id="form" class="bg-white p-6 rounded-2xl shadow-lg w-full max-w-md">
+  <form id="form" class="bg-white p-6 rounded-2xl shadow-lg w-full max-w-lg">
 
     <div class="text-center mb-4">
       <h2 class="text-xl font-bold">
@@ -21,6 +22,8 @@
     <input type="email" placeholder="Email ID (e.g. name@gmail.com)" required class="w-full mb-3 p-2 border rounded">
 
     <input type="tel" placeholder="Mobile Number" required pattern="[0-9]{10}" maxlength="10" title="Enter valid 10-digit mobile number" class="w-full mb-3 p-2 border rounded">
+
+    <input type="date" required class="w-full mb-3 p-2 border rounded" title="Date of Birth">
 
     <select id="stateSelect" required class="w-full mb-3 p-2 border rounded text-gray-700">
       <option value="" disabled selected>-- Select State --</option>
@@ -62,8 +65,6 @@
     <select id="citySelect" required class="w-full mb-3 p-2 border rounded text-gray-700">
       <option value="" disabled selected>-- Select City --</option>
     </select>
-
-    <input type="date" required class="w-full mb-3 p-2 border rounded">
 
     <label class="flex items-center mb-4">
       <input type="checkbox" required class="mr-2">
